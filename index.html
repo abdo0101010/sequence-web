@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Smart Recycling Logistics - Project Documentation</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Cairo', sans-serif;
+            background-color: #f4f6f8;
+            color: #333;
+            margin: 0;
+            padding: 20px;
+        }
+
+        .container {
+            max-width: 950px;
+            margin: 0 auto;
+            background-color: #fff;
+            padding: 50px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+            border-radius: 12px;
+        }
+
+        .header {
+            text-align: center;
+            border-bottom: 2px solid #ecf0f1;
+            padding-bottom: 30px;
+            margin-bottom: 40px;
+        }
+
+        h1 {
+            color: #2c3e50;
+            font-size: 32px;
+            margin-bottom: 10px;
+        }
+
+        h2 {
+            color: #7f8c8d;
+            font-size: 20px;
+            font-weight: 400;
+        }
+
+        .scenario-card {
+            background-color: #fff;
+            border: 1px solid #e0e0e0;
+            border-radius: 10px;
+            margin-bottom: 40px;
+            overflow: hidden;
+            page-break-inside: avoid;
+            /* مهم للطباعة */
+        }
+
+        .scenario-header {
+            background-color: #f8f9fa;
+            padding: 15px 20px;
+            border-bottom: 1px solid #e0e0e0;
+            display: flex;
+            align-items: center;
+        }
+
+        .scenario-number {
+            background-color: #3498db;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            margin-left: 15px;
+        }
+
+        .scenario-title {
+            font-size: 18px;
+            font-weight: 700;
+            color: #2c3e50;
+        }
+
+        .scenario-body {
+            padding: 20px;
+            text-align: center;
+        }
+
+        .scenario-image {
+            max-width: 100%;
+            height: auto;
+            border: 1px solid #eee;
+            border-radius: 4px;
+            margin-bottom: 20px;
+            box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+        }
+
+        .scenario-desc {
+            text-align: right;
+            background-color: #f0f8ff;
+            padding: 15px;
+            border-radius: 6px;
+            border-right: 4px solid #3498db;
+            color: #444;
+            font-size: 15px;
+            line-height: 1.7;
+        }
+
+        .footer {
+            text-align: center;
+            font-size: 13px;
+            color: #aaa;
+            margin-top: 50px;
+            border-top: 1px solid #eee;
+            padding-top: 20px;
+        }
+
+        @media print {
+            body {
+                background-color: #fff;
+                padding: 0;
+            }
+
+            .container {
+                box-shadow: none;
+                border: none;
+                width: 100%;
+                max-width: 100%;
+                padding: 0;
+            }
+
+            .scenario-card {
+                break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <div class="container">
+        <div class="header">
+            <h1>Smart Recycling Logistics System</h1>
+            <h2>وثيقة سيناريوهات العمل (Sequence Diagrams Documentation)</h2>
+        </div>
+
+        <!-- 1. Registration -->
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <div class="scenario-number">1</div>
+                <div class="scenario-title">تسجيل حساب جديد (User Registration)</div>
+            </div>
+            <div class="scenario-body">
+                <img src="img/تسجيل حساب جديد.png" alt="تسجيل حساب جديد" class="scenario-image">
+                <div class="scenario-desc">
+                    يوضح هذا المخطط عملية انضمام مستخدم جديد للنظام. يقوم العميل بإدخال بياناته (الاسم، البريد،
+                    العنوان)، ويتحقق النظام (Backend) من عدم وجود البريد مسبقاً، ثم يقوم بتشفير كلمة المرور (Hashing)
+                    وحفظ السجل في قاعدة البيانات.
+                </div>
+            </div>
+        </div>
+
+        <!-- 2. Login -->
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <div class="scenario-number">2</div>
+                <div class="scenario-title">تسجيل الدخول (User Login)</div>
+            </div>
+            <div class="scenario-body">
+                <img src="img/تسجيل الدخول.png" alt="تسجيل الدخول" class="scenario-image">
+                <div class="scenario-desc">
+                    يصف عملية المصادقة. يرسل المستخدم بيانات الاعتماد، ويقوم النظام بمطابقتها مع البيانات المشفرة في
+                    قاعدة البيانات. عند النجاح، يتم إصدار رمز دخول (Token) لإدارة الجلسة بشكل آمن.
+                </div>
+            </div>
+        </div>
+
+        <!-- 3. Request Creation -->
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <div class="scenario-number">3</div>
+                <div class="scenario-title">العميل يطلب تجميع (Create Pickup Request)</div>
+            </div>
+            <div class="scenario-body">
+                <img src="img/العميل يطلب تجميع.png" alt="العميل يطلب تجميع" class="scenario-image">
+                <div class="scenario-desc">
+                    تبدأ دورة العمل هنا. يستخدم العميل التطبيق لتصوير النفايات، ويقوم الـ AI بتحليل الصورة وإعطاء "نقاط
+                    تقديرية". بعد موافقة العميل، يتم إنشاء طلب تجميع جديد بحالة "Pending" في النظام.
+                </div>
+            </div>
+        </div>
+
+        <!-- 4. Driver Pickup -->
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <div class="scenario-number">4</div>
+                <div class="scenario-title">المندوب يستلم الكيس (Driver Pickup)</div>
+            </div>
+            <div class="scenario-body">
+                <img src="img/المندوب يستلم الكيس.png" alt="المندوب يستلم الكيس" class="scenario-image">
+                <div class="scenario-desc">
+                    تطبيق لنموذج "Bag & Tag". يقبل المندوب الطلب ويذهب للعميل. عند الوصول، يقوم بمسح كود الكيس (QR Code)
+                    لتأكيد الاستلام فقط (دون عد)، وتتحدث حالة الطلب إلى "PickedUp" ويتم إخطار العميل.
+                </div>
+            </div>
+        </div>
+
+        <!-- 5. Hub Verification -->
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <div class="scenario-number">5</div>
+                <div class="scenario-title">المركز يفحص ويحول النقاط (Hub Verification)</div>
+            </div>
+            <div class="scenario-body">
+                <!-- استخدمنا الصورة ذات الامتداد png والاسم الموجود في الملفات المرفقة -->
+                <img src="img/لمركز يفحص ويحول النقاط.png" alt="لمركز يفحص ويحول النقاط" class="scenario-image">
+                <div class="scenario-desc">
+                    المرحلة النهائية للطلب. يصل الكيس للمركز، ويقوم الموظف بفرزه وإدخال العدد الفعلي. يقوم النظام بحساب
+                    النقاط النهائية بناءً على الأسعار، ويضيفها لمحفظة العميل ويرسل إشعاراً بالمكافأة.
+                </div>
+            </div>
+        </div>
+
+        <!-- 6. User Cancellation -->
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <div class="scenario-number">6</div>
+                <div class="scenario-title">العميل يلغي الطلب (Cancellation Flow)</div>
+            </div>
+            <div class="scenario-body">
+                <!-- لاحظ الامتداد jpg لهذه الصورة -->
+                <img src="img/العميل يلغي الطلب.png" alt="العميل يلغي الطلب" class="scenario-image">
+                <div class="scenario-desc">
+                    يوضح منطق الإلغاء. يسمح النظام بالإلغاء فقط إذا كان الطلب لم يُجمع بعد. إذا كان المندوب قد تم
+                    تعيينه، يتم إخطاره بالإلغاء. إذا تم الاستلام، يرفض النظام طلب الإلغاء.
+                </div>
+            </div>
+        </div>
+
+        <!-- 7. Bag Rejection -->
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <div class="scenario-number">7</div>
+                <div class="scenario-title">المركز يرفض الكيس (Bag Rejection)</div>
+            </div>
+            <div class="scenario-body">
+                <img src="img/المركز يرفض الكيس.png" alt="المركز يرفض الكيس" class="scenario-image">
+                <div class="scenario-desc">
+                    حالة اكتشاف تلوث أو مواد غير صالحة. يقوم موظف المركز بتسجيل المشكلة (Issue)، ويتم غلق الطلب بصفر
+                    نقاط، وإرسال تنبيه للعميل لضمان الجودة مستقبلاً.
+                </div>
+            </div>
+        </div>
+
+        <!-- 8. Rewards Redemption -->
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <div class="scenario-number">8</div>
+                <div class="scenario-title">العميل يصرف نقاطه (Redeem Rewards)</div>
+            </div>
+            <div class="scenario-body">
+                <img src="img/العميل يصرف نقاطه.png" alt="العميل يصرف نقاطه" class="scenario-image">
+                <div class="scenario-desc">
+                    يوضح كيفية استفادة العميل من النقاط. يختار مكافأة، ويتحقق النظام من رصيده، ثم يخصم النقاط ويصدر
+                    قسيمة الشراء (Voucher) ويحفظ المعاملة.
+                </div>
+            </div>
+        </div>
+
+        <!-- 9. Dynamic Pricing -->
+        <div class="scenario-card">
+            <div class="scenario-header">
+                <div class="scenario-number">9</div>
+                <div class="scenario-title">الآدمن يحدث الأسعار (Pricing Update)</div>
+            </div>
+            <div class="scenario-body">
+                <img src="/img/الآدمن يحدث الأسعار.png" alt="الآدمن يحدث الأسعار" class="scenario-image">
+                <div class="scenario-desc">
+                    يوضح مرونة النظام. يقوم المشرف (Admin) بتعديل سعر وحدة (مثل البلاستيك) في قاعدة البيانات، مما ينعكس
+                    فوراً على أي عمليات فحص تالية دون الحاجة لتعديل الكود.
+                </div>
+            </div>
+        </div>
+<div class="scenario-card">
+    <div class="scenario-header">
+        <div class="scenario-number">10</div>
+        <div class="scenario-title">طلب التجميع والتقدير المبدئي (Request Pickup & Initial Estimation)</div>
+    </div>
+    <div class="scenario-body">
+        <img src="img/Untitled diagram-2025-11-27-224413.png" alt="طلب التجميع والتقدير المبدئي" class="scenario-image">
+        <div class="scenario-desc">
+            تبدأ دورة العمل هنا. يستخدم العميل التطبيق لتصوير النفايات، ويقوم الـ AI بتحليل الصورة وإعطاء "نقاط
+            تقديرية". بعد موافقة العميل، يتم إنشاء طلب تجميع جديد بحالة "Pending" في النظام.
+        </div>
+    </div>
+</div>
+        <div class="footer">
+            تم إنشاء هذا التقرير بتاريخ 2025 - مشروع التخرج: نظام إعادة التدوير الذكي
+        </div>
+    </div>
+
+</body>
+
+</html>
